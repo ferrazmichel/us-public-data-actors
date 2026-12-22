@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "shopify-store-tech-stack-audit",
+  "title": "Shopify Store Tech Stack, Pixel & App Detector (Bulk)",
+  "description": "Paste a list of store domains and get, for each Shopify store: theme, marketing pixels with their IDs (Meta, GA4, Google Ads, TikTok, Pinterest), installed apps, contact emails, social links, catalog price stats and sales-ready gap signals. You only pay for confirmed Shopify stores.",
+  "version": "0.1",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

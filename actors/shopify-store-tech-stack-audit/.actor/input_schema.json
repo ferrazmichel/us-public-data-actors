@@ -1,0 +1,50 @@
+{
+  "title": "Shopify Store Tech Stack Audit",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Store domains or URLs",
+      "type": "array",
+      "description": "One store per line: a domain (allbirds.com) or any URL from the store. Duplicates are removed. Non-Shopify sites are returned with isShopify=false and are not billed.",
+      "editor": "stringList",
+      "prefill": ["allbirds.com", "gorjana.com", "brooklinen.com"]
+    },
+    "includeCatalog": {
+      "title": "Include catalog price stats",
+      "type": "boolean",
+      "description": "Read the store's public /products.json to add product count, price range, median price, % on sale and top product types. Adds one request per 250 products.",
+      "default": false
+    },
+    "maxCatalogPages": {
+      "title": "Max catalog pages per store",
+      "type": "integer",
+      "description": "Each page holds up to 250 products. Used only when catalog stats are on.",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "includeContacts": {
+      "title": "Include contact emails and social links",
+      "type": "boolean",
+      "description": "Extract published contact emails and Instagram, Facebook, TikTok, YouTube, Pinterest, X and LinkedIn links from the store homepage.",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "How many stores to check in parallel.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "proxyConfiguration": {
+      "title": "Proxy configuration",
+      "type": "object",
+      "description": "Most Shopify stores load fine without a proxy. Turn on Apify Proxy only if many stores return errors.",
+      "editor": "proxy",
+      "default": { "useApifyProxy": false }
+    }
+  },
+  "required": ["domains"]
+}

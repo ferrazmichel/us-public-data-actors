@@ -12,6 +12,10 @@ env/
 storage/
 apify_storage/
 
+# Node
+node_modules/
+package-lock.json
+
 # Environment / Secrets
 .env
 .env.*

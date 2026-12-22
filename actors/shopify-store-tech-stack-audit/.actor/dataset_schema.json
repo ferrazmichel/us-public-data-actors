@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "domain",
+          "isShopify",
+          "themeName",
+          "themeSchemaName",
+          "pixelNames",
+          "metaPixelIds",
+          "ga4Ids",
+          "appNames",
+          "contactEmails",
+          "opportunitySignals",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "domain": { "label": "Store", "format": "text" },
+          "isShopify": { "label": "Shopify", "format": "boolean" },
+          "themeName": { "label": "Theme", "format": "text" },
+          "themeSchemaName": { "label": "Theme base", "format": "text" },
+          "pixelNames": { "label": "Pixels", "format": "text" },
+          "metaPixelIds": { "label": "Meta pixel IDs", "format": "array" },
+          "ga4Ids": { "label": "GA4 IDs", "format": "array" },
+          "appNames": { "label": "Apps", "format": "text" },
+          "contactEmails": { "label": "Emails", "format": "array" },
+          "opportunitySignals": { "label": "Gap signals", "format": "array" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}
