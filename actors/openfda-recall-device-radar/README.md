@@ -1,70 +1,31 @@
 # FDA Recalls Scraper – Drugs, Devices & Food (openFDA API)
 
-> **Try it now:** open the Input tab and click **Start** — the prefilled example (ongoing Class I recalls across drugs, devices and food) returns results in seconds. No API key needed.
-> **Cost:** pay per result, $5 per 1,000 recalls (a 10-recall run costs about $0.05). Works on Apify's free plan.
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (ongoing Class I recalls across drugs, devices and food) returns results in seconds. No API key needed. Works on Apify's free plan.
 
-> Real-time U.S. FDA enforcement recall intelligence across **Drugs, Medical Devices, and Food** via official openFDA APIs—combining multi-domain querying, clean ISO date normalization, hazard risk scoring (`CRITICAL`, `HIGH`, `MODERATE`, `LOW`), and compact MCP summaries for healthcare, legal, and supply-chain AI agents.
+**Is a product you stock, prescribe, ship, or sell under an FDA recall right now?** This Actor monitors official U.S. FDA recalls and enforcement actions across drugs, medical devices, and food in one search — filterable by firm, product, Class I/II/III severity, ongoing status, state, and date range — and returns normalized records with a pre-computed hazard score (CRITICAL, HIGH, MODERATE, LOW).
 
----
+Built for hospitals, pharmacies, compliance and legal teams, supply-chain operators, and AI agents (MCP-ready) that need one recall feed instead of three FDA silos.
 
-## Use Cases
+## What you get
 
-1. **Hospital & Pharmacy Recall Monitoring:** Track `Ongoing` `Class I` drug and medical device recalls across manufacturers (`Medtronic`, `Abbott`, `Pfizer`) or specific products (`catheter`, `pacemaker`, `insulin`).
-2. **Product Liability & Compliance Due Diligence:** Search FDA enforcement history across all 3 domains simultaneously (`domain: "all"`), automatically handling openFDA Lucene query formatting and empty-result 404 responses.
-3. **Supply-Chain & AI Agent Alerts (MCP-Ready):** Consume clean ISO `YYYY-MM-DD` dates, extracted `openfda` metadata (`brandNames`, `deviceNames`, `productNdcs`), and pre-computed `riskLevel` alerts via Key-Value Store `OUTPUT`.
+- **One search, three domains**: drugs, medical devices, and food enforcement records from the official openFDA APIs, merged and deduplicated.
+- **Precise filters**: firm, product, recall class (I/II/III), ongoing status, state, and date range, with configurable result limits.
+- **Hazard risk scores**: every record pre-scored CRITICAL / HIGH / MODERATE / LOW so the dangerous ones surface first.
+- **Clean, normalized data**: dates in ISO YYYY-MM-DD, extracted brand names, device names, and product identifiers — no raw FDA formatting to parse.
+- **Compact MCP summaries**: machine-consumable digests optimized for healthcare, legal, compliance, and supply-chain agent workflows.
 
----
+## Use cases
 
-## Input Parameters
+- **Hospital and pharmacy monitoring**: track ongoing, high-severity recalls for the manufacturers and products you actually use (e.g. catheters, pacemakers, insulin).
+- **Product-liability and compliance due diligence**: search a firm's enforcement history across drugs, devices, and food simultaneously to support investigations and audits.
+- **Supply-chain alerts**: run on a schedule and feed normalized, hazard-scored alerts into your inventory or QA pipeline.
+- **AI agents / MCP**: give your agent an FDA recall tool it can query mid-workflow instead of relying on stale training data about what's been recalled.
 
-| Field | Type | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `domain` | String | FDA domain (`"all"`, `"device"`, `"drug"`, `"food"`) | `"all"` |
-| `searchQuery` | String | Keyword across product, reason, brand, or device name | `"catheter"` |
-| `recallingFirm` | String | Recalling manufacturer or distributor name | `"Medtronic"` |
-| `classification` | String | Hazard severity (`"Class I"`, `"Class II"`, `"Class III"`, `"ALL"`) | `"Class I"` |
-| `status` | String | Recall status (`"Ongoing"`, `"Terminated"`, `"Completed"`, `"ALL"`) | `"Ongoing"` |
-| `state` | String | Two-letter US state of the recalling firm | `"CA"` |
-| `reportDateFrom` | String | Minimum FDA report date (`YYYY-MM-DD`) | `"2026-01-01"` |
-| `maxRecords` | Integer | Maximum merged recall records (1–200) | `15` |
-| `outputMode` | String | `"detailed"` or `"mcp_summary"` | `"detailed"` |
+## Pricing
 
----
+Pay per result: **US$ 0.005 per recall record** (tiered down to US$ 0.0035 on higher Apify plans) plus the standard Actor start event (US$ 0.001). Pulling 100 recall records costs about US$ 0.50.
 
-## Connect via MCP (Claude Desktop, Cursor & AI Agents)
+## Notes
 
-Connect this Actor directly via Apify's official MCP server (`https://mcp.apify.com`). Always prefer `outputMode: "mcp_summary"` inside interactive chat sessions for fast responses and minimal token usage.
-
-### Remote HTTP (Recommended — OAuth)
-
-```json
-{
-  "mcpServers": {
-    "openfda-recall-radar": {
-      "transport": "http",
-      "url": "https://mcp.apify.com/?actors=ferraz_michel/openfda-recall-device-radar"
-    }
-  }
-}
-```
-
-### Local `npx` (`@apify/actors-mcp-server`)
-
-```json
-{
-  "mcpServers": {
-    "openfda-recall-radar": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "ferraz_michel/openfda-recall-device-radar"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
-```
+- Data comes from the official openFDA APIs at query time; FDA enforcement reports are published on the FDA's schedule and can lag the initial recall announcement. Always confirm material recalls in the official FDA enforcement report before acting.
+- Hazard scores are a screening aid derived from recall class and status, not a clinical or legal assessment. This Actor does not replace your recall-management obligations or professional advice.

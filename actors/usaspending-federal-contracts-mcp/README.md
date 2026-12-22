@@ -1,73 +1,31 @@
 # USAspending Federal Contracts & Expiring Awards Scraper
 
-> **Try it now:** open the Input tab and click **Start** — the prefilled example (federal cybersecurity contracts) returns results in seconds. No API key needed.
-> **Cost:** pay per result, $5 per 1,000 awards (a 25-award run costs about $0.13). Works on Apify's free plan.
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (federal cybersecurity contracts) returns results in seconds. No API key needed. Works on Apify's free plan.
 
-> Query official U.S. federal prime contracts and grants from **USAspending.gov** (`api.usaspending.gov/api/v2`) with zero external API keys—automatically enriching awards with **days until expiration** and **Re-Compete Radar** priority (`URGENT_RECOMPETE`, `UPCOMING_RECOMPETE`, `ACTIVE_LONG_TERM`) for GovCon teams and AI agents.
+**Which federal contracts in your market expire soon — and who holds them today?** This Actor searches official USAspending.gov contract and grant awards and flags the ones coming up for re-compete, so you can start positioning before the recompete is announced, not after. Filter by keyword, NAICS, agency, state, recipient, award size, and date range — no API key needed.
 
----
+Built for GovCon business-development teams, capture managers, competitive-intelligence analysts, and AI agents (MCP-ready) that need procurement intelligence from the official award record.
 
-## Why Use This Actor?
+## What you get
 
-1. **Built-In Re-Compete Radar:** Flags expiring federal contracts (`0–180 days` = `URGENT_RECOMPETE`, `181–365 days` = `UPCOMING_RECOMPETE`) so GovCon BD teams spot incumbent contracts ready for re-bid months before solicitation.
-2. **Rich GovCon Filtering:** Filter by keywords, incumbent `recipientNames`, `naicsCodes`, `awardingAgency`, `placeOfPerformanceState`, `minAwardAmountUsd`, and `expiringWithinDays`.
-3. **Zero API Keys Required:** Uses the official USAspending.gov REST API v2 with automatic pagination and direct `https://www.usaspending.gov/award/...` links.
-4. **Token-Efficient MCP Summaries:** Choose `outputMode: "mcp_summary"` to get a compact `< 2 KB` digest with total contract volume, top incumbents, top agencies, and urgent re-compete alerts.
+- **Re-Compete Radar**: every award enriched with days-until-expiration and a priority label — URGENT_RECOMPETE (0–180 days), UPCOMING_RECOMPETE (181–365 days), or ACTIVE_LONG_TERM.
+- **Official award data**: federal contracts and grants from the USAspending.gov API v2, with automatic pagination and direct links to each award on USAspending.gov.
+- **Targeted filters**: keyword in award descriptions, NAICS industry code, awarding agency, place of performance (state), recipient, minimum award amount, and date range.
+- **Market summary**: total contract volume, top incumbent contractors, top awarding agencies, and urgent re-compete alerts in one compact digest.
+- **Compact MCP summaries**: token-efficient output for AI agents and chat workflows, alongside the detailed award records.
 
----
+## Use cases
 
-## Input Parameters
+- **Re-compete pipeline**: list contracts in your NAICS expiring in the next 6–12 months, ranked by urgency, and start capture work while incumbents are still comfortable.
+- **Incumbent tracking**: see who holds the awards in your segment, how much volume they control, and where they're exposed.
+- **Agency and geography focus**: monitor which agencies buy what you sell, and where the work is performed, to aim BD effort.
+- **AI agents / MCP**: give your GovCon agent a USAspending search tool it can call mid-workflow instead of guessing award values or expiration dates.
 
-| Field | Type | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `keywords` | Array | Search terms in award descriptions | `["cybersecurity"]` |
-| `recipientNames` | Array | Filter by incumbent / contractor name | `["LOCKHEED MARTIN"]` |
-| `naicsCodes` | Array | 2- to 6-digit NAICS industry codes | `["541512"]` |
-| `awardingAgency` | String | Top-tier US federal agency name | `"Department of Defense"` |
-| `placeOfPerformanceState` | String | Two-letter US state code | `"VA"` |
-| `awardType` | String | `"contracts"`, `"grants"`, or `"all"` | `"contracts"` |
-| `minAwardAmountUsd` | Number | Minimum award amount in USD | `1000000` |
-| `startDateFrom` / `endDateTo` | String | Date window (`YYYY-MM-DD`) | `"2024-01-01"` / `"2027-12-31"` |
-| `expiringWithinDays` | Integer | Filter & sort contracts expiring in `N` days | `180` |
-| `maxRecords` | Integer | Maximum records returned (`1–200`) | `25` |
-| `outputMode` | String | `"detailed"` or `"mcp_summary"` | `"detailed"` |
+## Pricing
 
----
+Pay per result: **US$ 0.005 per federal award record** (tiered down to US$ 0.0035 on higher Apify plans) plus the standard Actor start event. Pulling 100 award records costs about US$ 0.50.
 
-## Connect via MCP (Claude Desktop, Cursor & AI Agents)
+## Notes
 
-Connect this Actor directly via Apify's official MCP server (`https://mcp.apify.com`). Always prefer `outputMode: "mcp_summary"` inside interactive chat sessions for fast responses and minimal token usage.
-
-### Remote HTTP (Recommended — OAuth)
-
-```json
-{
-  "mcpServers": {
-    "usaspending-federal-contracts": {
-      "transport": "http",
-      "url": "https://mcp.apify.com/?actors=ferraz_michel/usaspending-federal-contracts-mcp"
-    }
-  }
-}
-```
-
-### Local `npx` (`@apify/actors-mcp-server`)
-
-```json
-{
-  "mcpServers": {
-    "usaspending-federal-contracts": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "ferraz_michel/usaspending-federal-contracts-mcp"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
-```
+- Data comes from USAspending.gov at query time; award records are reported by federal agencies and can lag modifications, option exercises, or terminations — expiration dates in particular can shift when options are exercised. Confirm material opportunities in the official award record (linked in every result).
+- A re-compete flag means the current award period is ending; it does not guarantee the work will be re-competed, or on what timeline or vehicle. This Actor surfaces signals for your capture process — it does not replace SAM.gov opportunity monitoring.

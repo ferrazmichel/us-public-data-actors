@@ -1,122 +1,31 @@
 # EPA ECHO Facility Violations & Enforcement Scraper (API)
 
-> **Try it now:** open the Input tab and click **Start** — the prefilled example (Tesla facilities in Texas) returns results in seconds. No API key needed.
-> **Cost:** pay per result, $5 per 1,000 facilities (a 10-facility run costs about $0.05). Works on Apify's free plan.
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (Tesla facilities in Texas) returns results in seconds. No API key needed. Works on Apify's free plan.
 
-> Search official US EPA regulated facilities for Clean Air Act (CAA), Clean Water Act (CWA), and RCRA hazardous waste compliance status, significant non-compliance (SNC), formal enforcement actions, and penalty totals via API.
+**Is this facility in trouble with the EPA?** This Actor searches official U.S. EPA ECHO records for regulated facilities and tells you, in one run, who has significant violations, formal enforcement actions, and how much they have paid in penalties — across the Clean Air Act, Clean Water Act, Safe Drinking Water Act, and RCRA (hazardous waste).
 
----
+Built for environmental due diligence, corporate risk screening, consultants, and AI agents (MCP-ready) that need compliance status from the EPA's own data, not from a facility's brochure. No EPA API key needed.
 
-## Features
+## What you get
 
-- **Official EPA Data:** Directly queries the live U.S. Environmental Protection Agency (EPA) ECHO REST Services.
-- **Zero API Key Requirement:** Free and open government data without registration or token limits.
-- **2-Step Orchestration Solved:** Automatically negotiates EPA's `get_facilities` QueryID setup, pagination (`get_qid`), and response hydration.
-- **MCP-Ready (Model Context Protocol):** Outputs a structured `mcp_summary` in the `OUTPUT` key-value store, enabling AI agents (Claude Desktop, Cursor, Zapier) to assess corporate environmental risk without token bloat.
-- **Multi-Program Coverage:** Identifies active permits and violations across Clean Air Act, Clean Water Act, Safe Drinking Water Act, and RCRA Waste.
+- **Live EPA ECHO data**: queries the EPA ECHO REST services directly (no API key), handling EPA QueryID negotiation and pagination for you.
+- **Statute coverage**: Clean Air Act, Clean Water Act, Safe Drinking Water Act, and RCRA compliance in a single search.
+- **Risk metrics**: facilities analyzed, facilities in significant non-compliance (SNC), active violations, formal enforcement actions, and total penalties.
+- **Flagged high-risk facilities**: the worst offenders listed with facility identification, location, compliance status, penalty totals, and links to the official EPA facility reports.
+- **MCP executive summary**: a compact, LLM-optimized summary alongside the detailed records, so an agent can assess environmental risk without burning context.
 
----
+## Use cases
 
-## Input Parameters
+- **Acquisition / site due diligence**: screen a target company's or property's facilities for SNC status, open violations, and penalty history before you commit.
+- **Supplier and counterparty risk**: check whether the plants behind your supply chain carry active EPA enforcement.
+- **Portfolio monitoring**: track violations and formal enforcement across a geography or industry segment on a schedule.
+- **AI agents / MCP**: give your agent an EPA compliance tool it can call mid-workflow instead of hallucinating a facility's record.
 
-| Field | Type | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `facilityName` | String | Facility or operating company name | `"Tesla"`, `"Amazon"`, `"Chevron"` |
-| `state` | String | Two-letter US state abbreviation | `"TX"`, `"CA"`, `"OH"` |
-| `city` | String | City where the facility is located | `"Austin"`, `"Houston"` |
-| `zipCode` | String | 5-digit US ZIP Code | `"78725"` |
-| `naicsCode` | String | NAICS industry classification code | `"336111"` |
-| `significantNonComplianceOnly` | Boolean | Filter strictly for Significant Non-Compliance | `false` |
-| `maxRecords` | Integer | Maximum records returned (1–200) | `50` |
-| `outputMode` | String | Output mode (`"detailed"` or `"mcp_summary"`) | `"detailed"` |
+## Pricing
 
----
+Pay per result: **US$ 0.005 per facility record** (tiered down to US$ 0.0035 on higher Apify plans) plus the standard Actor start event (US$ 0.001). Screening 100 facilities costs about US$ 0.50.
 
-## MCP Executive Summary Output Example
+## Notes
 
-```json
-{
-  "title": "EPA ECHO Environmental Risk Assessment (Executive Summary)",
-  "risk_level": "CRITICAL",
-  "criteria": {
-    "facility_name": "Tesla",
-    "state": "TX"
-  },
-  "metrics": {
-    "total_facilities_analyzed": 38,
-    "facilities_with_significant_non_compliance": 1,
-    "facilities_with_active_violations": 2,
-    "total_formal_enforcement_actions": 0,
-    "total_penalties_assessed_usd": 0.0,
-    "environmental_statutes_coverage": {
-      "CAA (Air)": 1,
-      "CWA (Water)": 28,
-      "RCRA (Waste)": 8,
-      "SDWA (Drinking Water)": 0
-    }
-  },
-  "flagged_high_risk_facilities": [
-    {
-      "facility_name": "TESLA GIGAFACTORY TEXAS",
-      "city": "AUSTIN",
-      "state": "TX",
-      "has_snc": true,
-      "compliance_status": "Significant Violation",
-      "total_penalties_usd": 0.0,
-      "echo_report_url": "https://echo.epa.gov/detailed-facility-report?fid=110071338212"
-    }
-  ]
-}
-```
-
----
-
-## Local Development & Testing
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt pytest pytest-asyncio
-pytest tests/
-```
-
----
-
-## Connect via MCP (Claude Desktop, Cursor & AI Agents)
-
-Connect this Actor directly via Apify's official MCP server (`https://mcp.apify.com`). Always prefer `outputMode: "mcp_summary"` inside interactive chat sessions for fast responses and minimal token usage.
-
-### Remote HTTP (Recommended — OAuth)
-
-```json
-{
-  "mcpServers": {
-    "epa-echo-environmental": {
-      "transport": "http",
-      "url": "https://mcp.apify.com/?actors=ferraz_michel/epa-echo-environmental-mcp"
-    }
-  }
-}
-```
-
-### Local `npx` (`@apify/actors-mcp-server`)
-
-```json
-{
-  "mcpServers": {
-    "epa-echo-environmental": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "ferraz_michel/epa-echo-environmental-mcp"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
-```
-
+- Data comes from the EPA ECHO system at query time; ECHO aggregates state and federal reporting and can lag or contain reporting errors — always confirm material findings in the linked official EPA facility report.
+- This Actor retrieves and summarizes official records; it is not an environmental audit and does not replace a Phase I/II assessment or legal advice.

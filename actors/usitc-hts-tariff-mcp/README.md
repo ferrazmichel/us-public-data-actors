@@ -1,101 +1,51 @@
 # US HTS Tariff Lookup & Import Landed Cost Calculator
 
-> **Try it now:** open the Input tab and click **Start** — the prefilled example (HTS 8507.60 lithium-ion batteries from China vs Vietnam, Mexico and Korea) returns a landed-cost comparison in seconds. No API key needed.
-> **Cost:** pay per result, $5 per 1,000 tariff lines (a typical lookup costs about $0.05). Works on Apify's free plan.
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (HTS 8507.60 lithium-ion batteries from China vs Vietnam, Mexico and Korea) returns a landed-cost comparison in seconds. No API key needed. Works on Apify's free plan.
 
-> Look up official U.S. International Trade Commission (USITC) Harmonized Tariff Schedule (HTS) duty rates and compute complete US import landed costs—combining automatic 10-digit rate inheritance, USMCA/FTA exemptions, Chapter 99 Section 301/232 estimates, CBP MPF & HMF import fees, and multi-country sourcing comparisons (`China vs. Vietnam vs. Mexico vs. South Korea`).
+**What will this shipment actually cost to land in the US?** This Actor answers that in one run: it looks up official USITC Harmonized Tariff Schedule (HTS) duty rates and computes the complete landed cost — General (MFN) duties, USMCA/FTA exemptions, Chapter 99 (Section 301/232) additional tariffs, and CBP Merchandise Processing Fee (MPF) + Harbor Maintenance Fee (HMF) — for one HTS line at a time, and compares sourcing the same product from multiple countries (e.g. China vs. Vietnam vs. Mexico).
 
----
+Built for importers, Amazon/e-commerce sellers, customs brokers, sourcing teams, and AI agents (MCP-ready) that need tariff math grounded in the official schedule, not blog posts.
 
-## Why This Actor Beats Raw USITC API Lookups
+## What you get
 
-1. **Solves 10-Digit HTS Rate Inheritance Automatically:** In the raw USITC API, 10-digit statistical codes (e.g. `8507.60.00.10`) return blank `general` / `special` / `other` strings because tariff rates sit on the 8-digit parent (`8507.60.00`). This Actor fetches the heading tree automatically and attaches inherited rates + related Chapter 99 (`9902.*` / `9903.*`) provisions.
-2. **Full CBP Customs Fee Engine (MPF + HMF + FTA):** Computes FY2026 **Merchandise Processing Fee (MPF: 0.3464%, min \$32.71 / max \$634.62 formal or \$2.62 informal, \$0 FTA-exempt)** and **Harbor Maintenance Fee (HMF: 0.125% ocean)**.
-3. **Instant Multi-Country Sourcing Comparison:** Evaluates your `countryOfOrigin` side-by-side against `compareCountries` (default `CN`, `VN`, `MX`, `KR`), surfacing `bestAlternativeCountry` and `maxSourcingSavingsUsd` in both dataset rows and the compact MCP `OUTPUT` summary.
-4. **Zero API Keys Required:** Queries official `https://hts.usitc.gov/reststop/search` directly with no external tokens.
+- **Official rates**: 10-digit HTS lookup against the USITC HTS REST endpoint, with automatic rate inheritance from the heading tree when a statistical suffix has no rate of its own. No external API keys needed.
+- **Complete landed cost**: duty + MPF + HMF + your freight/insurance inputs, per HTS line and in total.
+- **Chapter 99 awareness**: Section 301/232 additional duties applied or estimated, with optional manual overrides when you know your exact additional rate.
+- **FTA/USMCA handling**: preferential rates and fee exemptions for eligible origins.
+- **Multi-country comparison**: same product, several origins, ranked by landed cost with estimated savings vs. your current source.
+- **Executive summary**: HTS lines evaluated, average effective duty+fee %, highest-duty line, total duties/fees in USD, best alternative origin.
 
----
+## Use cases
 
-## Input Parameters
+- **Sourcing decision**: "We import this from China at 25% Section 301 — what if we move to Vietnam or Mexico?" Compare landed costs side by side before committing to a supplier.
+- **Quote check**: validate a broker's or supplier's duty estimate against the official schedule.
+- **Catalog repricing**: check one SKU's HTS line at a time to see where tariffs eat the margin.
+- **AI agents / MCP**: give your agent a tariff tool it can call mid-workflow instead of hallucinating duty rates.
 
-| Field | Type | Description | Example |
-| :--- | :--- | :--- | :--- |
-| `query` | String | 6/8/10-digit HTS code or product keyword | `"8507.60"`, `"8507.60.00.10"`, `"solar panels"` |
-| `countryOfOrigin` | String | Primary 2-letter ISO country of origin | `"CN"` |
-| `compareCountries` | Array | Alternative origins for sourcing cost comparison | `["CN", "VN", "MX", "KR"]` |
-| `shipmentValueUsd` | Number | Commercial invoice FOB customs value (USD) | `25000` |
-| `freightAndInsuranceUsd` | Number | International freight & insurance cost (USD) | `1200` |
-| `transportMode` | String | Arrival mode (`"ocean"`, `"air"`, `"truck"`) | `"ocean"` |
-| `additionalTariffPercent` | Number | Optional Chapter 99 / Section 301 / 232 override % | `25` |
-| `includeChapter99Notes` | Boolean | Attach related Chapter 99 provisions returned by USITC | `true` |
-| `maxResults` | Integer | Maximum HTS lines to analyze (1–100) | `10` |
-| `outputMode` | String | `"detailed"` or `"mcp_summary"` | `"detailed"` |
+## Example input
 
----
-
-## MCP Executive Tariff Summary Example (`OUTPUT`)
+Run one HTS line at a time — for example, lithium-ion accumulators (`8507.60`) from China:
 
 ```json
 {
-  "title": "USITC HTS Tariff & Landed Cost MCP Summary",
-  "status": "OK",
-  "metrics": {
-    "total_hts_lines_evaluated": 4,
-    "avg_effective_duty_and_fee_percent": 28.87,
-    "fta_exempt_lines_for_origin": 0,
-    "highest_duty_htsno": "8507.60.00.10",
-    "highest_total_duties_and_fees_usd": 7217.85
-  },
-  "items": [
-    {
-      "htsno": "8507.60.00.10",
-      "general_mfn": "3.4%",
-      "origin": "CN",
-      "effective_rate_pct": 28.87,
-      "total_landed_cost_usd": 33417.85,
-      "best_alternative_country": "MX",
-      "max_sourcing_savings_usd": 7186.6
-    }
-  ]
+  "query": "8507.60",
+  "countryOfOrigin": "CN",
+  "compareCountries": ["CN", "VN", "MX"],
+  "shipmentValueUsd": 25000,
+  "freightAndInsuranceUsd": 1200,
+  "transportMode": "ocean"
 }
 ```
 
----
+## Pricing
 
-## Connect via MCP (Claude Desktop, Cursor & AI Agents)
+Pay per result: **US$ 0.005 per HTS tariff record** (tiered down to US$ 0.0035 on higher Apify plans) plus the standard Actor start event. A single-line run (one HTS line at a time) is priced per record returned.
 
-Connect this Actor directly via Apify's official MCP server (`https://mcp.apify.com`). Always prefer `outputMode: "mcp_summary"` inside interactive chat sessions for fast responses and minimal token usage.
+## Notes
 
-### Remote HTTP (Recommended — OAuth)
+- Rates come from the official USITC schedule at query time; always confirm final classification with your customs broker — this tool computes, it does not classify your product for you.
+- Section 301/232 figures are estimates unless you pass an exact override; exclusions and product-specific actions can change the effective rate.
 
-```json
-{
-  "mcpServers": {
-    "usitc-hts-tariff": {
-      "transport": "http",
-      "url": "https://mcp.apify.com/?actors=ferraz_michel/usitc-hts-tariff-mcp"
-    }
-  }
-}
-```
+## MCP directory
 
-### Local `npx` (`@apify/actors-mcp-server`)
-
-```json
-{
-  "mcpServers": {
-    "usitc-hts-tariff": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@apify/actors-mcp-server",
-        "--actors",
-        "ferraz_michel/usitc-hts-tariff-mcp"
-      ],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
-      }
-    }
-  }
-}
-```
+- [Glama](https://glama.ai/mcp/connectors/io.github.ferrazmichel/usitc-hts-tariff-mcp)
