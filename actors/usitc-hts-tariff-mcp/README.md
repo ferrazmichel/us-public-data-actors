@@ -1,4 +1,7 @@
-# US Tariff, HTS Code & Landed Cost Calculator (MCP-Ready)
+# US HTS Tariff Lookup & Import Landed Cost Calculator
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (HTS 8507.60 lithium-ion batteries from China vs Vietnam, Mexico and Korea) returns a landed-cost comparison in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 tariff lines (a typical lookup costs about $0.05). Works on Apify's free plan.
 
 > Look up official U.S. International Trade Commission (USITC) Harmonized Tariff Schedule (HTS) duty rates and compute complete US import landed costs—combining automatic 10-digit rate inheritance, USMCA/FTA exemptions, Chapter 99 Section 301/232 estimates, CBP MPF & HMF import fees, and multi-country sourcing comparisons (`China vs. Vietnam vs. Mexico vs. South Korea`).
 

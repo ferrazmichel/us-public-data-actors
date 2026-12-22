@@ -1,4 +1,7 @@
-# OSHA Safety & Compliance Search (MCP-Ready)
+# OSHA Inspections, Violations & Penalties Scraper (API)
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (Amazon inspections in Texas) returns results in seconds.
+> **Cost:** pay per result, $5 per 1,000 inspections (a 10-inspection run costs about $0.05). Works on Apify's free plan.
 
 Query official **US Department of Labor (DOL) OSHA** workplace safety inspections, citations, violations, and penalty amounts through an **API-first, token-efficient Apify Actor** built for **B2B due diligence, insurance underwriting, legal research, and AI agents (MCP)**.
 

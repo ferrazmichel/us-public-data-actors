@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "fmcsa-carrier-safety-mcp",
-  "title": "FMCSA & USDOT Carrier Safety, Authority & Leads (MCP-Ready)",
-  "description": "Vet US motor carriers and generate trucking leads via official USDOT/FMCSA datasets: safety ratings, active MC authority, BIPD insurance coverage, fleet size, contacts, and compact MCP risk summaries for AI agents.",
+  "title": "FMCSA Carrier Lookup & Trucking Leads Scraper (USDOT/MC)",
+  "description": "Look up US trucking companies by USDOT, MC number or name, or pull carrier lead lists by state, fleet size and registration date: safety rating, operating authority, BIPD insurance, contacts and a PASS/CAUTION/HIGH_RISK flag. Official FMCSA data, no key needed. MCP-ready.",
   "version": "0.1",
   "meta": {
     "templateId": "python-start"

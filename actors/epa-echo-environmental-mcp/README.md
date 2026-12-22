@@ -1,4 +1,7 @@
-# EPA ECHO Environmental Compliance & Facility Search (MCP-Ready)
+# EPA ECHO Facility Violations & Enforcement Scraper (API)
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (Tesla facilities in Texas) returns results in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 facilities (a 10-facility run costs about $0.05). Works on Apify's free plan.
 
 > Search official US EPA regulated facilities for Clean Air Act (CAA), Clean Water Act (CWA), and RCRA hazardous waste compliance status, significant non-compliance (SNC), formal enforcement actions, and penalty totals via API.
 

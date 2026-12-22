@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "epa-echo-environmental-mcp",
-  "title": "EPA ECHO Environmental Compliance Search (MCP-Ready)",
-  "description": "Search US EPA regulated facilities for Clean Air Act, Clean Water Act, and RCRA compliance, significant violations, formal enforcement actions, and penalty totals with compact MCP summary for AI agents.",
+  "title": "EPA ECHO Facility Violations & Enforcement Scraper (API)",
+  "description": "Scrape US EPA ECHO facility compliance data by company, state, city, ZIP or NAICS: Clean Air Act, Clean Water Act and RCRA violations, significant non-compliance, enforcement actions and penalties. Official API, no key needed. Also works with AI agents via MCP.",
   "version": "0.1",
   "meta": {
     "templateId": "python-start"

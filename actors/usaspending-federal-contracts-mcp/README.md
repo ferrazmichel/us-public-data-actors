@@ -1,4 +1,7 @@
-# USAspending Federal Contracts & Re-Compete Radar (MCP-Ready)
+# USAspending Federal Contracts & Expiring Awards Scraper
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (federal cybersecurity contracts) returns results in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 awards (a 25-award run costs about $0.13). Works on Apify's free plan.
 
 > Query official U.S. federal prime contracts and grants from **USAspending.gov** (`api.usaspending.gov/api/v2`) with zero external API keys—automatically enriching awards with **days until expiration** and **Re-Compete Radar** priority (`URGENT_RECOMPETE`, `UPCOMING_RECOMPETE`, `ACTIVE_LONG_TERM`) for GovCon teams and AI agents.
 

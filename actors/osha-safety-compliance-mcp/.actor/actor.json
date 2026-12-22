@@ -1,8 +1,8 @@
 {
   "actorSpecification": 1,
   "name": "osha-safety-compliance-mcp",
-  "title": "OSHA Safety & Compliance Search (MCP-Ready)",
-  "description": "Search official US DOL OSHA workplace inspections, citations, violations, and penalty totals via API with compact MCP summary output for AI agents.",
+  "title": "OSHA Inspections, Violations & Penalties Scraper (API)",
+  "description": "Scrape official OSHA inspection records by company name, state, NAICS and date: citations, violation types (serious, willful, repeat) and initial vs current penalties, with automatic pagination past the 200-row API limit. Compact MCP summary for AI agents.",
   "version": "0.1",
   "meta": {
     "templateId": "python-start"

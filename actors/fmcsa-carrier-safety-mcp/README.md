@@ -1,4 +1,7 @@
-# FMCSA & USDOT Carrier Safety, Authority & Leads (MCP-Ready)
+# FMCSA Carrier Lookup & Trucking Leads Scraper (USDOT/MC)
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (10 active Texas carriers) returns results in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 carriers (a 10-carrier run costs about $0.05). Works on Apify's free plan.
 
 > Vet US motor carriers and extract active trucking leads using official USDOT / FMCSA open datasets—combining Company Census profiles, MC/MX operating authority, BIPD insurance coverage, and a structured MCP risk verdict (`PASS`, `CAUTION`, `HIGH_RISK`, `DO_NOT_USE`).
 

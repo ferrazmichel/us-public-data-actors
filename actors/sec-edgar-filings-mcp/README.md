@@ -1,4 +1,7 @@
-# SEC EDGAR Filings, 8-K Events & XBRL Financials (MCP-Ready)
+# SEC EDGAR Filings & XBRL Financials Scraper (10-K/10-Q/8-K)
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (latest AAPL and NVDA 10-K, 10-Q and 8-K filings with audited financials) returns results in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 filings (a 10-filing run costs about $0.05). Works on Apify's free plan.
 
 > Extract official U.S. SEC EDGAR filings (**10-K, 10-Q, 8-K, Form 4, DEF 14A, S-1**) and audited **US-GAAP XBRL financials** (`Revenue`, `Net Income`, `Net Margin %`, `Assets`, `Equity`, `Cash`) directly from `data.sec.gov`—compressing multi-megabyte SEC JSON feeds into clean, token-efficient datasets and MCP `OUTPUT` summaries.
 

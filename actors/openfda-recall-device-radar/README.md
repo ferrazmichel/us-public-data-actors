@@ -1,4 +1,7 @@
-# FDA Drug, Medical Device & Food Recall Radar (MCP-Ready)
+# FDA Recalls Scraper – Drugs, Devices & Food (openFDA API)
+
+> **Try it now:** open the Input tab and click **Start** — the prefilled example (ongoing Class I recalls across drugs, devices and food) returns results in seconds. No API key needed.
+> **Cost:** pay per result, $5 per 1,000 recalls (a 10-recall run costs about $0.05). Works on Apify's free plan.
 
 > Real-time U.S. FDA enforcement recall intelligence across **Drugs, Medical Devices, and Food** via official openFDA APIs—combining multi-domain querying, clean ISO date normalization, hazard risk scoring (`CRITICAL`, `HIGH`, `MODERATE`, `LOW`), and compact MCP summaries for healthcare, legal, and supply-chain AI agents.
 
