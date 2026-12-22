@@ -4,30 +4,54 @@ const META_APP_CLIENT_ID = '2329312';
 
 export function extractWebPixels(html = '') {
   const text = String(html);
-  const keyIdx = text.indexOf('webPixelsConfigList');
-  if (keyIdx === -1) return [];
-  const start = text.indexOf('[', keyIdx);
-  if (start === -1 || start - keyIdx > 40) return [];
-  const end = findClosingBracket(text, start);
-  if (end === -1) return [];
-
-  let list;
-  try {
-    list = JSON.parse(text.slice(start, end + 1));
-  } catch {
-    return [];
+  let keyIdx = text.indexOf('webPixelsConfigList');
+  while (keyIdx !== -1) {
+    const start = text.indexOf('[', keyIdx);
+    if (start !== -1 && start - keyIdx <= 40) {
+      const end = findClosingBracket(text, start);
+      if (end !== -1) return parseList(text, start, end);
+    }
+    keyIdx = text.indexOf('webPixelsConfigList', keyIdx + 1);
   }
-  if (!Array.isArray(list)) return [];
+  return { status: 'not_found', pixels: [] };
+}
 
-  return list.map((p) => ({
+// One malformed entry must not hide the others, so fall back to parsing objects one by one.
+function parseList(text, start, end) {
+  try {
+    const list = JSON.parse(text.slice(start, end + 1));
+    if (Array.isArray(list)) return { status: 'ok', pixels: list.map(toPixel) };
+  } catch {
+    // handled below
+  }
+
+  const pixels = [];
+  let i = start + 1;
+  while (i < end) {
+    const objStart = text.indexOf('{', i);
+    if (objStart === -1 || objStart > end) break;
+    const objEnd = findClosingBracket(text, objStart);
+    if (objEnd === -1 || objEnd > end) break;
+    try {
+      pixels.push(toPixel(JSON.parse(text.slice(objStart, objEnd + 1))));
+    } catch {
+      // skip the malformed entry
+    }
+    i = objEnd + 1;
+  }
+  return { status: pixels.length ? 'partial' : 'parse_error', pixels };
+}
+
+function toPixel(p) {
+  return {
     id: String(p?.id ?? ''),
     type: String(p?.type ?? ''),
     apiClientId: p?.apiClientId != null ? String(p.apiClientId) : null,
     config: parseJsonObject(p?.configuration),
-  }));
+  };
 }
 
-export function classifyWebPixels(webPixels = []) {
+export function classifyWebPixels({ status = 'not_found', pixels: webPixels = [] } = {}) {
   const found = new Map();
   const add = (id, value) => {
     if (!found.has(id)) found.set(id, new Set());
@@ -56,6 +80,7 @@ export function classifyWebPixels(webPixels = []) {
   return {
     detected: [...found.entries()].map(([id, ids]) => ({ id, extractedIds: [...ids] })),
     summary: {
+      status,
       total: webPixels.length,
       appPixels: webPixels.filter((p) => p.type === 'APP').length,
       customPixels: webPixels.filter((p) => p.type === 'CUSTOM').length,

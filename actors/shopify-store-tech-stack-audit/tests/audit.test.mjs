@@ -27,9 +27,10 @@ const shopifyHtml = `<html><head>
 </body></html>`;
 
 test('extracts and classifies Shopify web pixels', () => {
-  const pixels = extractWebPixels(shopifyHtml);
-  assert.equal(pixels.length, 5);
-  const { detected, summary } = classifyWebPixels(pixels);
+  const extracted = extractWebPixels(shopifyHtml);
+  assert.equal(extracted.status, 'ok');
+  assert.equal(extracted.pixels.length, 5);
+  const { detected, summary } = classifyWebPixels(extracted);
   const ids = Object.fromEntries(detected.map((d) => [d.id, d.extractedIds]));
   assert.deepEqual(ids.meta, ['1689016458013442']);
   assert.deepEqual(ids.ga4, ['G-80JGCF4NMJ']);
@@ -40,8 +41,22 @@ test('extracts and classifies Shopify web pixels', () => {
 });
 
 test('returns no web pixels when the config list is absent or malformed', () => {
-  assert.deepEqual(extractWebPixels('<html></html>'), []);
-  assert.deepEqual(extractWebPixels('webPixelsConfigList: [{"id": broken'), []);
+  assert.deepEqual(extractWebPixels('<html></html>'), { status: 'not_found', pixels: [] });
+  assert.equal(extractWebPixels('webPixelsConfigList: [{"id": broken}]').status, 'parse_error');
+});
+
+test('keeps valid web pixels when one entry is malformed', () => {
+  const html = 'webPixelsConfigList: [{"id":"1","configuration":"{\\"pixel_id\\":\\"123456789012345\\",\\"pixel_type\\":\\"facebook_pixel\\"}","type":"APP","apiClientId":2329312},{"id": broken}]';
+  const extracted = extractWebPixels(html);
+  assert.equal(extracted.status, 'partial');
+  assert.deepEqual(classifyWebPixels(extracted).detected, [{ id: 'meta', extractedIds: ['123456789012345'] }]);
+});
+
+test('does not claim missing Meta/GA4 when the pixel list could not be read', () => {
+  const html = '<script>Shopify.shop = "a.myshopify.com"; Shopify.theme = {"name":"T","id":1};</script>';
+  const r = auditStorefront({ input: 'a.com', origin: 'https://a.com', finalUrl: 'https://a.com/', httpStatus: 200, html });
+  assert.equal(r.webPixels.status, 'not_found');
+  assert.ok(!r.opportunitySignals.some((s) => /Meta|Google Analytics/.test(s)));
 });
 
 test('audits a Shopify storefront end to end', () => {

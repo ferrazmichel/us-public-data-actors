@@ -71,7 +71,7 @@ export function auditStorefront({ input, origin, finalUrl, httpStatus, html, inc
     webPixels: webPixels.summary,
     ...(includeContacts ? extractContacts(corpus) : {}),
     catalog: null,
-    opportunitySignals: meta.isShopify ? opportunitySignals(pixels, apps) : [],
+    opportunitySignals: meta.isShopify ? opportunitySignals(pixels, apps, webPixels.summary.status) : [],
     error: null,
     checkedAt: new Date().toISOString(),
   };
@@ -133,14 +133,17 @@ function mergePixels(scriptPixels, webPixelHits, corpus) {
   return [...byId.values()];
 }
 
-function opportunitySignals(pixels, apps) {
+function opportunitySignals(pixels, apps, webPixelsStatus) {
   const pixelIds = new Set(pixels.map((p) => p.id));
   const appCategories = new Set(apps.map((a) => a.category));
   const signals = [];
+  // Meta/GA4 usually live only in the Web Pixels list, so without it their absence proves nothing.
+  const pixelListRead = webPixelsStatus === 'ok' || webPixelsStatus === 'partial';
   // Server-side suites (Elevar) forward Meta/GA4 events without client-side tags, so absence is not a gap there.
   const serverSide = pixelIds.has('elevar');
-  if (!pixelIds.has('meta') && !serverSide) signals.push('No Meta (Facebook/Instagram) pixel detected');
-  if (!pixelIds.has('ga4') && !pixelIds.has('gtm') && !serverSide) {
+  const canJudgeAdPixels = pixelListRead && !serverSide;
+  if (!pixelIds.has('meta') && canJudgeAdPixels) signals.push('No Meta (Facebook/Instagram) pixel detected');
+  if (!pixelIds.has('ga4') && !pixelIds.has('gtm') && canJudgeAdPixels) {
     signals.push('No Google Analytics 4 or Google Tag Manager detected');
   }
   if (!appCategories.has('Email & SMS') && !pixelIds.has('klaviyo')) signals.push('No email/SMS marketing app detected');

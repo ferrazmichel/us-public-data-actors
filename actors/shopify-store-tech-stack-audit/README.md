@@ -51,6 +51,7 @@ Add it to Claude, Cursor or any MCP client through the [Apify MCP server](https:
 ## Limits — please read
 
 - Detection uses what the storefront publicly loads on its homepage. Tags loaded **only inside Google Tag Manager** and purely **server-side** tracking can be invisible; `opportunitySignals` therefore stays conservative (for example, it does not flag a missing Meta pixel when Elevar server-side tracking is present).
+- `webPixels.status` tells you whether Shopify's pixel list was read (`ok`, `partial`, `not_found`). When it is `not_found` (common on headless storefronts), missing Meta/GA4 pixels are never reported as gaps.
 - `shopifyPlusSignal` is a heuristic, not a confirmation of the Plus plan.
 - Catalog stats come from the store's public `/products.json`; some stores disable it (`catalog.available = false`).
 - Headless storefronts are detected as Shopify when they expose Shopify signals, but theme data may be empty.

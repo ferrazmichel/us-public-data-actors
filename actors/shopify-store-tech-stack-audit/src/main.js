@@ -51,6 +51,15 @@ async function auditTarget({ raw, origin }) {
   try {
     const page = await fetchStorefront(origin, opts);
     record = auditStorefront({ input: raw, origin, ...page, includeContacts });
+    // Shopify occasionally serves a themed page without the Web Pixels list; one retry usually gets the full page.
+    if (record.isShopify && record.themeId && record.webPixels.status === 'not_found') {
+      const retryPage = await fetchStorefront(origin, opts);
+      const retry = auditStorefront({ input: raw, origin, ...retryPage, includeContacts });
+      if (retry.webPixels.status !== 'not_found') {
+        record = retry;
+        page.finalUrl = retryPage.finalUrl;
+      }
+    }
     if (record.isShopify && includeCatalog) {
       const finalOrigin = new URL(page.finalUrl).origin;
       const catalog = await fetchCatalog(finalOrigin, { ...opts, maxPages: Math.min(Math.max(1, maxCatalogPages), 10) });
