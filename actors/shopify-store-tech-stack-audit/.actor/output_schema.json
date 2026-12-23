@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Shopify Store Tech Stack Audit Output",
+  "properties": {
+    "stores": {
+      "type": "string",
+      "title": "Audited Stores Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
